@@ -1,15 +1,15 @@
+using Services;
 using Configuration.Extensions;
 using DbContext.Extensions;
 using DbRepos;
 using Encryption.Extensions;
-using Services;
+using Microsoft.Extensions.Options;
+using Configuration.Options;
 using Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
-
-
-// Add services to the container.
 builder.Services.AddRazorPages();
+
 //adding support for several secret sources and database sources
 //to use either user secrets or azure key vault depending on UseAzureKeyVault tag in appsettings.json
 builder.Configuration.AddSecrets(builder.Environment);
@@ -23,8 +23,8 @@ builder.Services.AddUserBasedDbContext();
 builder.Services.AddVersionInfo();
 builder.Services.AddEnvironmentInfo();
 
-
-builder.Services.AddHttpClient(name: "MusicWebApi", configureClient: options =>
+#region Injecting a dependency service to read FriendsWebApi
+builder.Services.AddHttpClient(name: "FriendsWebApi", configureClient: options =>
 {
     options.BaseAddress = new Uri(builder.Configuration["DataService:WebApiBaseUri"]);
     options.DefaultRequestHeaders.Accept.Add(
@@ -32,33 +32,50 @@ builder.Services.AddHttpClient(name: "MusicWebApi", configureClient: options =>
             mediaType: "application/json",
             quality: 1.0));
 });
+
+
+//Inject DbRepos and Services
+builder.Services.AddScoped<AddressesDbRepos>();
 builder.Services.AddScoped<AdminDbRepos>();
 builder.Services.AddScoped<FriendsDbRepos>();
+builder.Services.AddScoped<LoginDbRepos>();
+builder.Services.AddScoped<PetsDbRepos>();
+builder.Services.AddScoped<QuotesDbRepos>();
 
-
+builder.Services.AddScoped<IAddressesService, AddressesServiceDb>();
 builder.Services.AddScoped<IAdminService, AdminServiceDb>();
 builder.Services.AddScoped<IFriendsService, FriendsServiceDb>();
-
+builder.Services.AddScoped<IPetsService, PetsServiceDb>();
+builder.Services.AddScoped<IQuotesService, QuotesServiceDb>();
+#endregion
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+//using Hsts and https to secure the site
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    //https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security
+    //https://learn.microsoft.com/en-us/aspnet/core/security/enforcing-ssl
     app.UseHsts();
+    app.UseDeveloperExceptionPage();
 }
-
 app.UseHttpsRedirection();
 
+//Use static files css, html, and js
+app.UseStaticFiles();
+
+//Use endpoint routing
 app.UseRouting();
 
+//Use Authentication and Authorization
+app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapStaticAssets();
-app.MapRazorPages()
-   .WithStaticAssets();
+//This is the endpoint, Map Razorpages into Pages folder
+app.MapRazorPages();
 
+//Route aliases
+app.MapGet("/version", (IOptions<VersionOptions> versionOptions) => Results.Json(versionOptions.Value));
+app.MapGet("/static", () => Results.Redirect("/index.html"));
 
 app.Run();

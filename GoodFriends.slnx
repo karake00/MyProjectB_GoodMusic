@@ -7,5 +7,4 @@
   <Project Path="DbContext\DbContext.csproj"/>
   <Project Path="DbRepos\DbRepos.csproj"/>
   <Project Path="Services\Services.csproj"/>
-  <Project Path="AppWebApi\AppWebApi.csproj"/>
 </Solution>
