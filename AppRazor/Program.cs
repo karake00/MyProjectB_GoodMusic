@@ -5,7 +5,6 @@ using DbRepos;
 using Encryption.Extensions;
 using Microsoft.Extensions.Options;
 using Configuration.Options;
-using Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();

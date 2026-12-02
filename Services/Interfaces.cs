@@ -1,7 +1,7 @@
 ﻿using Models.Interfaces;
 using Models.DTO;
 
-namespace Services.Interfaces;
+namespace Services;
 
 public interface IAdminService
 {
