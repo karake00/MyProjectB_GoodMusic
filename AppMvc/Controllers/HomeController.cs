@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using AppMvc.ViewModels;
-using Services.Interfaces;
+using Services;
 
 namespace AppMvc.Controllers;
 
