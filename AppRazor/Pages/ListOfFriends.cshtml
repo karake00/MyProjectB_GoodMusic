@@ -8,7 +8,19 @@
     <h2 class="pb-2 border-bottom">List of Friends</h2>
 
     <p>Below are all friends in a Country and/or City.</p>
+    <h1>Friends in Finland: @Model.Friends.Count(f => f.Address?.Country == "Finland")</h1>
 
+    <form class="needs-validation" method="post" novalidate>
+        <div class="row mb-2 text-center">
+            <div class="col-md-10 themed-grid-col">
+                <label for="quoteId" class="form-label">Dropdown Single Select</label>
+                <select class="form-select" asp-for="SelectedCountryId" asp-items="Model.CountriesSelection1"></select>
+            </div>
+            <div class="col-md-2 themed-grid-col">
+                <button class="btn btn-success btn-sm" type="submit">View</button>
+            </div>
+        </div>
+    </form>
     <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
         <div class="col-md-7 col-lg-10">
             <div class="row mb-2 text-center">
@@ -23,7 +35,7 @@
                         @foreach (var item in Model.Friends)
                         {
                             <div class="col-md-3 themed-grid-col">
-                                City
+                                @item.Address?.City
                             </div>
                             <div class="col-md-9 themed-grid-col">
                                 @item.FirstName @item.LastName
