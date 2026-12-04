@@ -17,20 +17,38 @@ namespace AppRazor.Pages
 
         public int NrOfFriends { get; set; }
 
-        //will execute on a Get request
-        public async Task<IActionResult> OnGetAsync()
-        {   
-            //Read one friend to get the total count of friends in the database
-            var _resp = await _service.ReadFriendsAsync(UseSeeds, false, null, 0, 1);
-            Friends = _resp.PageItems;
-            NrOfFriends = _resp.DbItemsCount;
+        //Pagination
+        public int NrOfPages { get; set; }
+        public int PageSize { get; } = 10;
 
-            //Read all friends from the database 
-            _resp = await _service.ReadFriendsAsync(UseSeeds, false, null, 0, NrOfFriends);
-            Friends = _resp.PageItems;
-            NrOfFriends = _resp.DbItemsCount;
+        public int ThisPageNr { get; set; } = 0;
+        public int PrevPageNr { get; set; } = 0;
+        public int NextPageNr { get; set; } = 0;
+        public int NrVisiblePages { get; set; } = 0;
+
+        //will execute on a Get request
+        public async Task<IActionResult> OnGetAsync(int pagenr)
+        {   
+            ThisPageNr = pagenr;
+
+            //Use the Service
+            var resp = await _service.ReadFriendsAsync(UseSeeds, false, null, ThisPageNr, PageSize);
+            Friends = resp.PageItems;
+            NrOfFriends = resp.DbItemsCount;
+
+            //Pagination
+            UpdatePagination(resp.DbItemsCount);
 
             return Page();
+        }
+
+        private void UpdatePagination(int nrOfItems)
+        {
+            //Pagination
+            NrOfPages = (int)Math.Ceiling((double)nrOfItems / PageSize);
+            PrevPageNr = Math.Max(0, ThisPageNr - 1);
+            NextPageNr = Math.Min(NrOfPages - 1, ThisPageNr + 1);
+            NrVisiblePages = Math.Min(10, NrOfPages);
         }
 
         //Inject services just like in WebApi
