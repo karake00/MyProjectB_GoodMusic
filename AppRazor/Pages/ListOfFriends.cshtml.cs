@@ -12,65 +12,61 @@ namespace AppRazor.Pages
         readonly IFriendsService _service = null;
         readonly ILogger<ListOfFriendsModel> _logger = null;
 
+        [BindProperty]
         public bool UseSeeds { get; set; } = true;
 
         public List<IFriend> Friends { get; set; }
 
         public int NrOfFriends { get; set; }
 
-        public SelectList CountriesSelection1 { get; set; }
-
-        [BindProperty]
-        public string SelectedCountryId { get; set; }
 
         //Pagination
         public int NrOfPages { get; set; }
         public int PageSize { get; } = 10;
-
         public int ThisPageNr { get; set; } = 0;
         public int PrevPageNr { get; set; } = 0;
         public int NextPageNr { get; set; } = 0;
         public int NrVisiblePages { get; set; } = 0;
 
+        [BindProperty]
+        public string SelectedCountryId { get; set; }
+        public SelectList CountriesSelection1 { get; set; }
+
         //will execute on a Get request
-        public async Task<IActionResult> OnGetAsync(int pagenr)
+        public async Task<IActionResult> OnGetAsync(int pagenr, string selectedCountryId)
         {
             ThisPageNr = pagenr;
+            SelectedCountryId = selectedCountryId;
 
-            //Use the Service
-            var resp = await _service.ReadFriendsAsync(UseSeeds, false, null, ThisPageNr, PageSize);
-            Friends = resp.PageItems;
+            var response = await _service.ReadFriendsAsync(UseSeeds, false, null, 0, int.MaxValue);
+            var allFriends = response.PageItems;
 
-            var countries = Friends
+            var countries = allFriends
                 .Select(f => f.Address?.Country)
                 .Where(c => !string.IsNullOrWhiteSpace(c))
                 .Distinct()
-                .OrderBy(c => c)
-                .ToList();
-        
+                .OrderBy(c => c);
+
             CountriesSelection1 = new SelectList(countries);
 
-            NrOfFriends = resp.DbItemsCount;
+            var filteredFriends = string.IsNullOrEmpty(SelectedCountryId)
+                ? allFriends
+                : allFriends.Where(f => f.Address?.Country == SelectedCountryId).ToList();
 
-            //Pagination
-            UpdatePagination(resp.DbItemsCount);
+            NrOfFriends = filteredFriends.Count;
+            UpdatePagination(NrOfFriends);
 
-            return Page();
-        }
-
-        public async Task<IActionResult> OnPost()
-        {
-            await OnGetAsync(ThisPageNr);
-            GetFriendsInCountry();
-
-            return Page();
-        }
-
-        public void GetFriendsInCountry()
-        {
-            Friends = Friends
-                .Where(friend => friend.Address?.Country == SelectedCountryId)
+            Friends = filteredFriends
+                .Skip(ThisPageNr * PageSize)
+                .Take(PageSize)
                 .ToList();
+
+            return Page();
+        }
+
+        public Task<IActionResult> OnPostAsync()
+        {
+            return OnGetAsync(0, SelectedCountryId);
         }
 
         private void UpdatePagination(int nrOfItems)

@@ -8,13 +8,14 @@
     <h2 class="pb-2 border-bottom">List of Friends</h2>
 
     <p>Below are all friends in a Country and/or City.</p>
-    <h1>Friends in Finland: @Model.Friends.Count(f => f.Address?.Country == "Finland")</h1>
 
     <form class="needs-validation" method="post" novalidate>
         <div class="row mb-2 text-center">
             <div class="col-md-10 themed-grid-col">
                 <label for="quoteId" class="form-label">Dropdown Single Select</label>
-                <select class="form-select" asp-for="SelectedCountryId" asp-items="Model.CountriesSelection1"></select>
+                <select class="form-select" asp-for="SelectedCountryId" asp-items="Model.CountriesSelection1">
+                    <option value="">Alla länder</option>
+                </select>
             </div>
             <div class="col-md-2 themed-grid-col">
                 <button class="btn btn-success btn-sm" type="submit">View</button>
@@ -50,18 +51,31 @@
                         <nav aria-label="Standard pagination example">
                         <ul class="pagination">
                             <li class="page-item">
-                                <a class="page-link" asp-page="/ListOfFriends" asp-route-pagenr="@Model.PrevPageNr" aria-label="Previous">
+                                <a class="page-link" 
+                                    asp-page="/ListOfFriends" 
+                                    asp-route-pagenr="@Model.PrevPageNr" 
+                                    asp-route-selectedCountryId="@Model.SelectedCountryId" 
+                                    aria-label="Previous">
                                     <span aria-hidden="true">&laquo;</span>
                                 </a>
                             </li>
                             @for (int i = 0; i < Model.NrVisiblePages; i++)
                             {
                                 <li class="page-item">
-                                    <a class="page-link" asp-page="/ListOfFriends" asp-route-pagenr="@i">@(i + 1)</a>
+                                    <a class="page-link" 
+                                        asp-page="/ListOfFriends" 
+                                        asp-route-pagenr="@i"
+                                        asp-route-selectedCountryId="@Model.SelectedCountryId">
+                                        @(i + 1)
+                                        </a>
                                 </li>
                             }
                             <li class="page-item">
-                                <a class="page-link" asp-page="/ListOfFriends" asp-route-pagenr="@Model.NextPageNr" aria-label="Next">
+                                <a class="page-link" 
+                                    asp-page="/ListOfFriends" 
+                                    asp-route-pagenr="@Model.NextPageNr" 
+                                    asp-route-selectedCountryId="@Model.SelectedCountryId"
+                                    aria-label="Next">
                                     <span aria-hidden="true">&raquo;</span>
                                 </a>
                             </li>
