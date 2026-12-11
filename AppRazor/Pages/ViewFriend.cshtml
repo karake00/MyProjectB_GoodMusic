@@ -31,28 +31,37 @@
 
                     <div class="col-sm-6">
                         <label for="birthday" class="form-label">Birthday</label>
-                        <input type="text" class="form-control" id="birthday" value="@Model.Friend.Birthday?.ToString("yyyy-MM-dd")" readonly>
+                        <input type="text" class="form-control" id="birthday"
+                               value="@Model.Friend.Birthday?.ToString("yyyy-MM-dd")" readonly>
                     </div>
 
-                    <div class="col-sm-6">
+                    @if (Model.Friend.Address is not null)
+                        {
+                            
+                        <div class="col-sm-6">
                         <label for="address" class="form-label">Country</label>
-                        <input type="text" class="form-control" id="address" value="@Model.Friend.Address.Country" readonly>
+                        <input type="text" class="form-control" id="address" value="@Model.Friend.Address.Country"
+                               readonly>
                     </div>
 
                     <div class="col-sm-6">
                         <label for="address" class="form-label">City</label>
-                        <input type="text" class="form-control" id="address" value="@Model.Friend.Address.City" readonly>
+                        <input type="text" class="form-control" id="address" value="@Model.Friend.Address.City"
+                               readonly>
                     </div>
 
                     <div class="col-sm-6">
                         <label for="address" class="form-label">Street Address</label>
-                        <input type="text" class="form-control" id="address" value="@Model.Friend.Address.StreetAddress" readonly>
+                        <input type="text" class="form-control" id="address" value="@Model.Friend.Address.StreetAddress"
+                               readonly>
                     </div>
 
                     <div class="col-sm-6">
                         <label for="address" class="form-label">Zip Code</label>
-                        <input type="text" class="form-control" id="address" value="@Model.Friend.Address.ZipCode" readonly>
+                        <input type="text" class="form-control" id="address" value="@Model.Friend.Address.ZipCode"
+                               readonly>
                     </div>
+                        }
 
                 </div>
 
@@ -64,13 +73,16 @@
                         <div class="col-md-3 themed-grid-head-col">Kind</div>
                         <div class="col-md-3 themed-grid-head-col">Mood</div>
                     </div>
-                    @foreach (var item in Model.Friend.Pets)
+                    @if (Model.Friend?.Pets is not null)
                     {
-                        <div class="row mb-2 text-center">
-                            <div class="col-md-6 themed-grid-col">@item.Name</div>
-                            <div class="col-md-3 themed-grid-col">@item.Kind</div>
-                            <div class="col-md-3 themed-grid-col">@item.Mood</div>
-                        </div>
+                        @foreach (var item in Model.Friend.Pets)
+                        {
+                            <div class="row mb-2 text-center">
+                                <div class="col-md-6 themed-grid-col">@item.Name</div>
+                                <div class="col-md-3 themed-grid-col">@item.Kind</div>
+                                <div class="col-md-3 themed-grid-col">@item.Mood</div>
+                            </div>
+                        }
                     }
                 </div>
 
@@ -81,12 +93,15 @@
                         <div class="col-md-8 themed-grid-head-col">Quote text</div>
                         <div class="col-md-4 themed-grid-head-col">Author</div>
                     </div>
-                    @foreach (var item in Model.Friend.Quotes)
+                    @if (Model.Friend?.Quotes is not null)
                     {
-                        <div class="row mb-2 text-center">
-                            <div class="col-md-8 themed-grid-col">@item.QuoteText</div>
-                            <div class="col-md-4 themed-grid-col">@item.Author</div>
-                        </div>
+                        @foreach (var item in Model.Friend.Quotes)
+                        {
+                            <div class="row mb-2 text-center">
+                                <div class="col-md-8 themed-grid-col">@item.QuoteText</div>
+                                <div class="col-md-4 themed-grid-col">@item.Author</div>
+                            </div>
+                        }
                     }
                 </div>
 

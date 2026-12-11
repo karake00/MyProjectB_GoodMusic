@@ -15,7 +15,7 @@ namespace AppRazor.Pages
         public async Task<IActionResult> OnGetAsync(Guid id)
         {
             Friend = (await _service.ReadFriendAsync(id, false)).Item;
-
+            
             return Page();
         }
 
