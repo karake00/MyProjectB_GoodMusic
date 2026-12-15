@@ -1,0 +1,118 @@
+@page
+@model EditFriend
+@{
+    ViewData["Title"] = "Edit Friend";
+}
+<!-- Page edit-group -->
+<div class="container px-4 py-4" id="edit-group">
+    <form class="needs-validation" method="post" novalidate>
+        <h2 class="pb-2 border-bottom">
+            Edit details of a Friend
+            <button class="btn btn-primary-outline" type="submit" asp-page-handler="Save">
+                <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#save" /></svg>
+            </button>
+        </h2>
+
+        <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
+            <div class="col-md-7 col-lg-10">
+
+                <!-- Server side validation errors, rough but just in case client side validation is not working or tampered with -->
+                @if (Model.ValidationResult.HasErrors)
+                {
+                    <div class="row g-3">
+                        @foreach (var item in Model.ValidationResult.ErrorMsgs)
+                        {
+                            <span class="alert alert-danger" role="alert">
+                                @item
+                            </span>
+                        }
+                    </div>
+                }
+
+                <div class="row g-3">
+
+                    <!-- Hidden fields used to bind input model -->
+                    <input asp-for="FriendInput.FriendId" type="hidden" />
+                    <input asp-for="FriendInput.StatusIM" type="hidden" />
+
+                    <div class="col-sm-6">
+                        <label for="firstName" class="form-label">First name</label>
+                        <input type="text" class="form-control" id="firstName" asp-for="FriendInput.FirstName">
+                        <span asp-validation-for="FriendInput.FirstName" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="lastName" class="form-label">Last name</label>
+                        <input type="text" class="form-control" id="lastName" asp-for="FriendInput.LastName">
+                        <span asp-validation-for="FriendInput.LastName" class="invalid-feedback"></span>
+                    </div>
+                    
+                <div class="row g-1">
+                    <h3 class="pb-2">Pets</h3>
+
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-3 themed-grid-head-col">Name</div>
+                        <div class="col-md-3 themed-grid-head-col">Kind</div>
+                        <div class="col-md-3 themed-grid-head-col">Mood</div>
+                        <div class="col-md-3 themed-grid-head-col">Delete</div>
+                    </div>
+                    @if (Model.Friend?.Pets is not null)
+                    {
+                        @foreach (var item in Model.Friend.Pets)
+                        {
+                            <div class="row mb-2 text-center">
+                                <div class="col-md-3 themed-grid-col">@item.Name</div>
+                                <div class="col-md-3 themed-grid-col">@item.Kind</div>
+                                <div class="col-md-3 themed-grid-col">@item.Mood</div>
+                                <div class="col-md-3 themed-grid-col">
+                                    <button type="submit" class="btn btn-sm btn-danger" asp-page-handler="DeletePet"
+                                            asp-route-id="@Model.Friend.FriendId" asp-route-petId="@item.PetId"
+                                            data-name="@item.Name"
+                                            onclick="return confirm('Do you really want to delete ' + this.dataset.name + '?');">
+                                        Del
+                                    </button>
+                                </div>
+                            
+                            </div>
+                        }
+                    }
+                </div>
+
+                <div class="row g-1">
+                    <h3 class="pb-2">Quotes</h3>
+
+                    <div class="row mb-2 text-center">
+                        <div class="col-md-8 themed-grid-head-col">Quote text</div>
+                        <div class="col-md-2 themed-grid-head-col">Author</div>
+                        <div class="col-md-2 themed-grid-head-col">Delete</div>
+                    </div>
+                    @if (Model.Friend?.Quotes is not null)
+                    {
+                        @foreach (var item in Model.Friend.Quotes)
+                        {
+                            <div class="row mb-2 text-center">
+                                <div class="col-md-8 themed-grid-col">@item.QuoteText</div>
+                                <div class="col-md-2 themed-grid-col">@item.Author</div>
+                                <div class="col-md-2 themed-grid-col">
+                                    <button type="submit" class="btn btn-sm btn-danger" asp-page-handler="DeleteQuote"
+                                            asp-route-id="@Model.Friend.FriendId" asp-route-quoteId="@item.QuoteId"
+                                            data-name="@item.Author"
+                                            onclick="return confirm('Do you really want to delete ' + this.dataset.name + 's quote?');">
+                                        Del
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section script
+{
+    <!-- -->
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -7,14 +7,13 @@
 <!-- Page view-artist -->
 <div class="container px-4 py-4" id="view-artist">
     <h2 class="pb-2 border-bottom">
-        View details of an friend
+        View details of an Friend
+        <a asp-page="/Members/EditFriend" asp-route-id="@Model.Friend.FriendId">
+            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#edit" /></svg>
+        </a>
     </h2>
     <form method="post" class="needs-validation" novalidate>
-        <button class="btn btn-primary-outline" type="submit" asp-page-handler="Save">
-            <svg class="bi text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em">
-                <use xlink:href="#save" />
-            </svg>
-        </button>
+        
 
         <div class="row row-cols-1 row-cols-lg-4 align-items-stretch g-4 py-5">
             <div class="col-md-7 col-lg-10">
@@ -31,8 +30,8 @@
                     </div>
 
                     <div class="col-sm-6">
-                        <label for="birthday" class="form-label">Email</label>
-                        <input type="text" class="form-control" id="birthday" value="@Model.Friend.Email" readonly>
+                        <label for="email" class="form-label">Email</label>
+                        <input type="text" class="form-control" id="email" value="@Model.Friend.Email" readonly>
                     </div>
 
                     <div class="col-sm-6">
@@ -75,28 +74,18 @@
                     <h3 class="pb-2">Pets</h3>
 
                     <div class="row mb-2 text-center">
-                        <div class="col-md-3 themed-grid-head-col">Name</div>
-                        <div class="col-md-3 themed-grid-head-col">Kind</div>
-                        <div class="col-md-3 themed-grid-head-col">Mood</div>
-                        <div class="col-md-3 themed-grid-head-col">Delete</div>
+                        <div class="col-md-4 themed-grid-head-col">Name</div>
+                        <div class="col-md-4 themed-grid-head-col">Kind</div>
+                        <div class="col-md-4 themed-grid-head-col">Mood</div>
                     </div>
                     @if (Model.Friend?.Pets is not null)
                     {
                         @foreach (var item in Model.Friend.Pets)
                         {
                             <div class="row mb-2 text-center">
-                                <div class="col-md-3 themed-grid-col">@item.Name</div>
-                                <div class="col-md-3 themed-grid-col">@item.Kind</div>
-                                <div class="col-md-3 themed-grid-col">@item.Mood</div>
-                                <div class="col-md-3 themed-grid-col">
-                                    <button type="submit" class="btn btn-sm btn-danger" asp-page-handler="DeletePet"
-                                            asp-route-id="@Model.Friend.FriendId" asp-route-petId="@item.PetId"
-                                            data-name="@item.Name"
-                                            onclick="return confirm('Do you really want to delete ' + this.dataset.name + '?');">
-                                        Del
-                                    </button>
-                                </div>
-                            
+                                <div class="col-md-4 themed-grid-col">@item.Name</div>
+                                <div class="col-md-4 themed-grid-col">@item.Kind</div>
+                                <div class="col-md-4 themed-grid-col">@item.Mood</div>
                             </div>
                         }
                     }
@@ -107,8 +96,7 @@
 
                     <div class="row mb-2 text-center">
                         <div class="col-md-8 themed-grid-head-col">Quote text</div>
-                        <div class="col-md-2 themed-grid-head-col">Author</div>
-                        <div class="col-md-2 themed-grid-head-col">Delete</div>
+                        <div class="col-md-4 themed-grid-head-col">Author</div>
                     </div>
                     @if (Model.Friend?.Quotes is not null)
                     {
@@ -116,15 +104,7 @@
                         {
                             <div class="row mb-2 text-center">
                                 <div class="col-md-8 themed-grid-col">@item.QuoteText</div>
-                                <div class="col-md-2 themed-grid-col">@item.Author</div>
-                                <div class="col-md-2 themed-grid-col">
-                                    <button type="submit" class="btn btn-sm btn-danger" asp-page-handler="DeleteQuote"
-                                            asp-route-id="@Model.Friend.FriendId" asp-route-quoteId="@item.QuoteId"
-                                            data-name="@item.Author"
-                                            onclick="return confirm('Do you really want to delete ' + this.dataset.name + 's quote?');">
-                                        Del
-                                    </button>
-                                </div>
+                                <div class="col-md-4 themed-grid-col">@item.Author</div>
                             </div>
                         }
                     }
