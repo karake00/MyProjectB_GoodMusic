@@ -46,6 +46,18 @@
                         <input type="text" class="form-control" id="lastName" asp-for="FriendInput.LastName">
                         <span asp-validation-for="FriendInput.LastName" class="invalid-feedback"></span>
                     </div>
+
+                    <div class="col-sm-6">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="text" class="form-control" id="email" asp-for="FriendInput.Email">
+                        <span asp-validation-for="FriendInput.Email" class="invalid-feedback"></span>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label for="birthday" class="form-label">Birthday</label>
+                        <input type="date" class="form-control" id="birthday" asp-for="FriendInput.Birthday">
+                        <span asp-validation-for="FriendInput.Birthday" class="invalid-feedback"></span>
+                    </div>
                     
                 <div class="row g-1">
                     <h3 class="pb-2">Pets</h3>
