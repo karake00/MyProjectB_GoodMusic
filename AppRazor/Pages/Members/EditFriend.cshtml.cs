@@ -61,7 +61,7 @@ namespace AppRazor.Pages
                 {
                     ModelState.AddModelError(
                         "FriendInput.Birthday",
-                        "Födelsedatum kan inte vara i framtiden.");
+                        "Birthday cannot be in the future.");
 
                     return Page();
                 }
@@ -70,7 +70,7 @@ namespace AppRazor.Pages
                 {
                     ModelState.AddModelError(
                         "FriendInput.Birthday",
-                        "Födelsedatum måste vara år 1900 eller senare.");
+                        "Birthday has to be in year 1900 or later.");
 
                     return Page();
                 }

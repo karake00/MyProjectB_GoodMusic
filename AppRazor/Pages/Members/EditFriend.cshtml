@@ -2,7 +2,9 @@
 @model EditFriend
 @{
     ViewData["Title"] = "Edit Friend";
+    var maxBirthday = DateTime.Today.ToString("yyyy-MM-dd");
 }
+
 <!-- Page edit-group -->
 <div class="container px-4 py-4" id="edit-group">
     <form class="needs-validation" method="post" novalidate>
@@ -55,7 +57,7 @@
 
                     <div class="col-sm-6">
                         <label for="birthday" class="form-label">Birthday</label>
-                        <input type="date" class="form-control" id="birthday" asp-for="FriendInput.Birthday">
+                        <input type="date" class="form-control" id="birthday" asp-for="FriendInput.Birthday" max="@maxBirthday">
                         <span asp-validation-for="FriendInput.Birthday" class="invalid-feedback"></span>
                     </div>
                     
