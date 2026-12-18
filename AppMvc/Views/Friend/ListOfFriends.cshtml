@@ -43,8 +43,8 @@
                                 @item.FirstName @item.LastName
                             </div>
                             <div class="col-md-3 themed-grid-col">
-                            <a asp-page="/ViewFriend" asp-route-id=@item.FriendId class="btn btn-success btn-sm"
-                               disabled>View</a>
+                            <a asp-controller="Friend" asp-action="ViewFriend" asp-route-id=@item.FriendId class="btn btn-success btn-sm"
+                               >View</a>
                             </div>
                         }
                         <nav aria-label="Standard pagination example">

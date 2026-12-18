@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using AppMvc.ViewModels;
 using Services;
+using Models;
 
 namespace AppMvc.Controllers;
 
@@ -54,6 +55,17 @@ public class FriendController : Controller
             .Take(vm.PageSize)
             .ToList();
 
+        return View(vm);
+    }
+
+    public async Task<IActionResult> ViewFriend(Guid id)
+    {
+        var mg = await _service.ReadFriendAsync(id, false);
+
+        //Create the viewModel
+        var vm = new ViewFriend() { Friend = mg.Item };
+
+        //Render the View
         return View(vm);
     }
 
