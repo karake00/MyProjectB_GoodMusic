@@ -1,0 +1,82 @@
+@model AppMvc.ViewModels.DataSourceInfo
+@{
+    ViewData["Title"] = "Overview";
+}
+<!-- Page web-api-info -->
+<div class="container px-4 py-4" id="webapi-info">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4 py-5">
+    <div class="col d-flex align-items-start">
+        <svg class="bi bi-people fs-3 text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#people"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends</h3>
+        <p>@(Model.Info.Db.NrSeededFriends) seeded Friends</p>
+        <p>@(Model.Info.Db.NrUnseededFriends) unseeded Friends</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <svg class="bi bi-geo-alt-fill fs-3 text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#addresses"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Addresses</h3>
+        <p>@(Model.Info.Db.NrSeededAddresses) seeded addresses</p>
+        <p>@(Model.Info.Db.NrUnseededAddresses) unseeded addresses</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <svg class="bi bi-bluesky fs-3 text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#pets"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Pets</h3>
+        <p>@(Model.Info.Db.NrSeededPets) seeded pets</p>
+        <p>@(Model.Info.Db.NrUnseededPets) unseeded pets</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <svg class="bi bi-blockquote-left fs-3 text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#quotes"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Quotes</h3>
+        <p>@(Model.Info.Db.NrSeededQuotes) seeded quotes</p>
+        <p>@(Model.Info.Db.NrUnseededQuotes) unseeded quotes</p>
+        </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <svg class="bi bi-globe-americas fs-3 text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#country"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends by Country</h3>
+                @if(Model.FriendsByCountry.Count == 0)
+                {
+                    <p>none</p>
+                }
+                @foreach (var country in Model.FriendsByCountry)
+                {
+                    <p class="mb-0">
+                        <strong>@country.Country:</strong> @country.NrFriends Friends
+                    </p>
+                }
+            </div>
+    </div>
+    <div class="col d-flex align-items-start">
+        <svg class="bi bi-globe-americas fs-3 text-body-secondary flex-shrink-0 me-3" width="1.75em" height="1.75em"><use xlink:href="#city"/></svg>
+        <div>
+        <h3 class="fw-bold mb-0 fs-4 text-body-emphasis">Friends and pets by city in Finland</h3>
+                @if(Model.FriendsByCity.Count == 0)
+                {
+                    <p>none</p>
+                }
+                else
+                {  
+                    @foreach (var city in Model.FriendsByCity)
+                    {   
+                        var petsInCity = Model.PetsByCity
+                            .FirstOrDefault(pet => pet.City == city.City);
+
+                        <p class="mb-0">
+                            <strong>@city.City</strong><br/> 
+                            @city.NrFriends Friends<br/>
+                            @(petsInCity?.NrPets ?? 0) Pets
+                        </p>
+                    }
+                }
+            </div>
+    </div>
+    </div>
+</div>
+

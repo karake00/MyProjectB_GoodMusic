@@ -9,7 +9,7 @@ namespace AppRazor.Pages
 {
 	public class DataSourceInfoModel : PageModel
     {
-        public Models.DTO.GstUsrInfoAllDto Info { get; set; }
+        public GstUsrInfoAllDto Info { get; set; }
         public List<GstUsrInfoFriendsDto> FriendsByCountry { get; set; }
         public List<GstUsrInfoFriendsDto> FriendsByCity { get; set; }
         public List<GstUsrInfoPetsDto> PetsByCity { get; set; }
