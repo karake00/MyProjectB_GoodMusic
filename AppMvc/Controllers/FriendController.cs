@@ -4,6 +4,9 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using AppMvc.ViewModels;
 using Services;
 using Models.DTO;
+using Azure;
+using Models.Interfaces;
+using Microsoft.CodeAnalysis.Differencing;
 
 namespace AppMvc.Controllers;
 
@@ -11,15 +14,19 @@ public class FriendController : Controller
 {
     readonly IFriendsService _service = null;
     readonly IAddressesService _addressesService = null;
+    readonly IPetsService _petsService = null;
+    readonly IQuotesService _quotesService = null;
     readonly ILogger<HomeController> _logger;
 
     public string SelectedCountryId { get; set; }
     public SelectList CountriesSelection1 { get; set; }
 
-    public FriendController(ILogger<HomeController> logger, IFriendsService service, IAddressesService addressesService)
+    public FriendController(ILogger<HomeController> logger, IFriendsService service, IAddressesService addressesService, IPetsService petsService, IQuotesService quotesService)
     {
         _logger = logger;
         _service = service;
+        _petsService = petsService;
+        _quotesService = quotesService;
         _addressesService = addressesService;
     }
 
@@ -244,6 +251,29 @@ public class FriendController : Controller
         return temp;
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeletePet(Guid petId, EditFriend vm)
+    {
+        await _petsService.DeletePetAsync(petId);
+
+        return RedirectToAction(nameof(EditFriend), new
+        {
+            id = vm.FriendInput.FriendId
+        });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteQuote(Guid quoteId, EditFriend vm)
+    {
+        await _quotesService.DeleteQuoteAsync(quoteId);
+
+        return RedirectToAction(nameof(EditFriend), new
+        {
+            id = vm.FriendInput.FriendId
+        });
+    }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()

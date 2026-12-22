@@ -92,7 +92,8 @@
                                 <div class="col-md-3 themed-grid-col">@item.Kind</div>
                                 <div class="col-md-3 themed-grid-col">@item.Mood</div>
                                 <div class="col-md-3 themed-grid-col">
-                                    <button type="button" class="btn btn-sm btn-danger" disabled>
+                                    <button type="submit" asp-controller="Friend" asp-action="DeletePet" name="petId" data-name="@item.Name"  value="@item.PetId" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Do you really want to delete ' + this.dataset.name + '?');">
                                         Del
                                     </button>
                                 </div>
@@ -118,7 +119,8 @@
                                 <div class="col-md-8 themed-grid-col">@item.QuoteText</div>
                                 <div class="col-md-2 themed-grid-col">@item.Author</div>
                                 <div class="col-md-2 themed-grid-col">
-                                    <button type="button" class="btn btn-sm btn-danger" disabled>
+                                    <button type="submit" asp-controller="Friend" asp-action="DeleteQuote"  name="quoteId" value="@item.QuoteId" data-name="@item.QuoteText" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Do you really want to delete ' + this.dataset.name + '?');">
                                         Del
                                     </button>
                                 </div>

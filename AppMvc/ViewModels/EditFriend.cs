@@ -8,7 +8,7 @@ namespace AppMvc.ViewModels
     {
         public IFriend Friend { get; set; }
         public FriendIM FriendInput { get; set; } = new();
-        public AddressIM? AddressInput { get; set; }
+        public AddressIM AddressInput { get; set; }
 
         public List<SelectListItem> CountryItems { set; get; } = new();
 
