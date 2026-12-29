@@ -10,7 +10,7 @@ public class SeedController : Controller
     readonly ILogger<SeedController> _logger;
     readonly IAdminService _admin_service = null;
 
-    //Inject services just like in WebApi
+    
     public SeedController(IAdminService admin_service, ILogger<SeedController> logger)
     {
         _admin_service = admin_service;

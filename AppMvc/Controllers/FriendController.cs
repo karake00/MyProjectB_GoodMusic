@@ -4,9 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using AppMvc.ViewModels;
 using Services;
 using Models.DTO;
-using Azure;
 using Models.Interfaces;
-using Microsoft.CodeAnalysis.Differencing;
 
 namespace AppMvc.Controllers;
 
@@ -31,6 +29,7 @@ public class FriendController : Controller
     }
 
 
+    [HttpGet]
     public async Task<IActionResult> ListOfFriends(int pagenr = 0, string selectedCountryId = null)
     {
         var vm = new ListOfFriends
@@ -67,6 +66,7 @@ public class FriendController : Controller
         return View(vm);
     }
 
+    [HttpGet]
     public async Task<IActionResult> ViewFriend(Guid id)
     {
         var mg = await _service.ReadFriendAsync(id, false);
@@ -78,6 +78,7 @@ public class FriendController : Controller
         return View(vm);
     }
 
+    [HttpGet]
     public async Task<IActionResult> EditFriend(Guid id)
     {
         var friend = (await _service.ReadFriendAsync(id, false)).Item;
